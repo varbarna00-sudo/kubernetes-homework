@@ -1,0 +1,13 @@
+release "webapp" uninstalled
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/python-backend-7fdbb7fd46-2669d          1/1     Terminating   0          4m20s
+pod/python-backend-7fdbb7fd46-56ssw          1/1     Terminating   0          2m20s
+pod/python-backend-7fdbb7fd46-dj456          1/1     Terminating   0          4m20s
+pod/python-backend-7fdbb7fd46-fn28q          1/1     Terminating   0          3m20s
+pod/python-backend-7fdbb7fd46-nxz7p          1/1     Terminating   0          3m20s
+pod/python-load-generator-8476dcdb84-zlx8w   1/1     Terminating   0          103s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      174m
+NAME     STATUS   AGE
+un0ya2   Active   174m

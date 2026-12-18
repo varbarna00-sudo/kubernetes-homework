@@ -9,13 +9,11 @@ data:
         listen 80;
         server_name _;
 
-        # A HTML oldal (a ConfigMapből csatolva)
         location / {
             root  /usr/share/nginx/html;
             index index.html;
         }
 
-        # Minden /api/... kérés a Python backend Service-hez megy (Service DNS név, nem Pod IP)
         location /api/ {
             proxy_pass http://python-backend:8427;
             proxy_set_header Host $host;
@@ -23,7 +21,6 @@ data:
             proxy_read_timeout 60s;
         }
 
-        # A /health is a Pythonhoz megy
         location = /health {
             proxy_pass http://python-backend:8427;
         }

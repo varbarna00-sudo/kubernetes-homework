@@ -1,4 +1,3 @@
-# Kísérlet: közepes terhelés (közepes számolás és párhuzamosság)
 apiVersion: v1
 kind: ConfigMap
 metadata:

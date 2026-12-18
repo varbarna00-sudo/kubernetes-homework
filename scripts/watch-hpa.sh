@@ -1,11 +1,3 @@
-#!/usr/bin/env bash
-# ------------------------------------------------------------------
-#  HPA-kísérletek naplózása: időbélyeggel menti a HPA állapotát,
-#  a replikaszámot és a Podok CPU-fogyasztását.
-#  Használat:  ./scripts/watch-hpa.sh <kimenet-neve> [percek] [mp-enként]
-#  Példa:      ./scripts/watch-hpa.sh 07-B-high 6
-#  Kimenet:    $OUT/<kimenet-neve>.txt (alapból docs/)
-# ------------------------------------------------------------------
 NS="${NAMESPACE:-un0ya2}"
 NAME="${1:?Add meg a kimenet nevét, pl. 07-B-high}"
 MINUTES="${2:-5}"

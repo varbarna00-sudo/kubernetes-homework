@@ -1,0 +1,2 @@
+NAME  	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART         	APP VERSION
+webapp	un0ya2   	1       	2026-12-18 05:05:59.5225341 +0100 CET	deployed	un0ya2hw-1.0.0	1.0        

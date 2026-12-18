@@ -1,0 +1,2 @@
+>> Helm verzió: v4.3.3+gcd79a89
+>> A(z) 'webapp' release már létezik a(z) 'un0ya2' namespace-ben -> UPGRADE

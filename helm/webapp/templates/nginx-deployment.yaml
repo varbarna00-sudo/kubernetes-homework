@@ -16,7 +16,6 @@ spec:
       labels:
         app: {{ .Values.nginx.name }}
       annotations:
-        # Ha a ConfigMap tartalma változik, a Pod automatikusan újraindul (helm upgrade)
         checksum/config: {{ include (print $.Template.BasePath "/nginx-configmap.yaml") . | sha256sum }}
     spec:
       containers:

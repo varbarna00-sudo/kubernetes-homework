@@ -68,8 +68,6 @@ def health():
 
 
 def run_load_generator():
-    # Minden értéket a ConfigMap ad át környezeti változóként (envFrom).
-    # Nincs beégetett alapérték: ha valamelyik hiányzik, a Pod hibával leáll.
     backend_url = os.environ["BACKEND_URL"].rstrip("/")
     interval = float(os.environ["REQUEST_INTERVAL"])
     duration = float(os.environ["COMPUTE_DURATION"])

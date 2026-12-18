@@ -1,8 +1,3 @@
-# ------------------------------------------------------------------
-#  UN0YA2HW Helm chart – minden fontos beállítás itt módosítható,
-#  a template-ek változtatása nélkül.
-# ------------------------------------------------------------------
-
 python:
   name: python-backend
   image:
@@ -13,7 +8,7 @@ python:
   containerPort: 5000
   service:
     type: ClusterIP
-    port: 8427            # RandomPort-1
+    port: 8427            
   resources:
     requests:
       cpu: "100m"
@@ -39,11 +34,11 @@ nginx:
     tag: "1.27"
     pullPolicy: IfNotPresent
   replicas: 1
-  pageVersion: "1"        # a HTML oldalon megjelenő verziószám
+  pageVersion: "1"
   service:
     type: NodePort
     port: 80
-    nodePort: 31427       # RandomPort-2
+    nodePort: 31427
   resources:
     requests:
       cpu: "50m"
@@ -54,7 +49,7 @@ nginx:
 
 loadGenerator:
   name: python-load-generator
-  replicas: 1             # ugyanazt az image-et használja, mint a python backend
+  replicas: 1
   resources:
     requests:
       cpu: "50m"
@@ -63,6 +58,6 @@ loadGenerator:
       cpu: "200m"
       memory: "128Mi"
   config:
-    requestInterval: 1    # mp szünet két kérés-csomag között
-    computeDuration: 5    # mp számolás kérésenként
-    concurrentRequests: 3 # párhuzamos kérés csomagonként
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3

@@ -1,0 +1,2 @@
+  REQUEST_INTERVAL: "10"
+2026-12-18 04:08:39,797 INFO Load generator start: url=http://python-backend:8427 interval=10.0 duration=5.0 concurrency=3

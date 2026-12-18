@@ -1,0 +1,330 @@
+---
+# Source: un0ya2hw/templates/load-generator-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: un0ya2
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+data:
+  BACKEND_URL: "http://python-backend:8427"
+  REQUEST_INTERVAL: "1"
+  COMPUTE_DURATION: "5"
+  CONCURRENT_REQUESTS: "3"
+
+---
+# Source: un0ya2hw/templates/nginx-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: un0ya2
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name _;
+    
+        # A HTML oldal (a ConfigMapből csatolva)
+        location / {
+            root  /usr/share/nginx/html;
+            index index.html;
+        }
+    
+        # Minden /api/... kérés a Python backend Service-hez megy (Service DNS név, nem Pod IP)
+        location /api/ {
+            proxy_pass http://python-backend:8427;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_read_timeout 60s;
+        }
+    
+        # A /health is a Pythonhoz megy
+        location = /health {
+            proxy_pass http://python-backend:8427;
+        }
+    }
+    
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="hu">
+    <head>
+      <meta charset="UTF-8">
+      <title>Kubernetes homework</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+        button { margin: 4px 8px 4px 0; padding: 8px 14px; font-size: 15px; cursor: pointer; }
+        pre { background: #f3f3f3; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+        .version { color: #777; font-size: 13px; }
+      </style>
+    </head>
+    <body>
+      <h1>Kubernetes homework – Two-tier web application</h1>
+      <p>Nginx frontend + Python (Flask) backend, Kubernetes HPA and Helm.</p>
+      <p class="version">Frontend page version: 1</p>
+    
+      <button onclick="callApi('/api/message')">Get backend message</button>
+      <button onclick="callApi('/api/info')">Get backend info</button>
+      <button onclick="callApi('/api/compute?seconds=3')">Run CPU calculation (3 s)</button>
+      <button onclick="callApi('/health')">Health check</button>
+    
+      <h3>Response:</h3>
+      <pre id="output">Click a button…</pre>
+    
+      <script>
+        async function callApi(path) {
+          const out = document.getElementById('output');
+          out.textContent = 'Loading ' + path + ' …';
+          try {
+            const res = await fetch(path);
+            const data = await res.json();
+            out.textContent = 'GET ' + path + '  →  HTTP ' + res.status + '\n\n' + JSON.stringify(data, null, 2);
+          } catch (err) {
+            out.textContent = 'Error: ' + err;
+          }
+        }
+      </script>
+    </body>
+    </html>
+    
+
+---
+# Source: un0ya2hw/templates/nginx-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-frontend
+  namespace: un0ya2
+  labels:
+    app: nginx-frontend
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+spec:
+  type: NodePort
+  selector:
+    app: nginx-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 31427
+
+---
+# Source: un0ya2hw/templates/python-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: un0ya2
+  labels:
+    app: python-backend
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+    - port: 8427
+      targetPort: 5000
+
+---
+# Source: un0ya2hw/templates/load-generator-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-load-generator
+  namespace: un0ya2
+  labels:
+    app: python-load-generator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: python-load-generator
+  template:
+    metadata:
+      labels:
+        app: python-load-generator
+      annotations:
+        # A ConfigMap változásakor (helm upgrade) a Pod újraindul, így megkapja az új env értékeket
+        checksum/config: 5709bb4276562132823cf1d1cf8fbb173601cf077c23b26a5f3907139e337890
+    spec:
+      containers:
+        - name: load-generator
+          # Ugyanaz az image, mint a python backendé – csak más APP_MODE
+          image: "varbarna/python-homework:1.0"
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: APP_MODE
+              value: "load-generator"
+          envFrom:
+            - configMapRef:
+                name: load-generator-config
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+
+---
+# Source: un0ya2hw/templates/nginx-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-frontend
+  namespace: un0ya2
+  labels:
+    app: nginx-frontend
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-frontend
+  template:
+    metadata:
+      labels:
+        app: nginx-frontend
+      annotations:
+        # Ha a ConfigMap tartalma változik, a Pod automatikusan újraindul (helm upgrade)
+        checksum/config: 937d24af3039f8190ed55510bf3af8c1e9e18ce9062fad9c87d8258b703db459
+    spec:
+      containers:
+        - name: nginx
+          image: "nginx:1.27"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d
+            - name: nginx-html
+              mountPath: /usr/share/nginx/html
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: nginx-config
+            items:
+              - key: nginx.conf
+                path: default.conf
+        - name: nginx-html
+          configMap:
+            name: nginx-config
+            items:
+              - key: index.html
+                path: index.html
+
+---
+# Source: un0ya2hw/templates/python-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+  namespace: un0ya2
+  labels:
+    app: python-backend
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: python-backend
+  template:
+    metadata:
+      labels:
+        app: python-backend
+    spec:
+      containers:
+        - name: python-backend
+          image: "varbarna/python-homework:1.0"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: APP_MODE
+              value: "server"
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+---
+# Source: un0ya2hw/templates/python-hpa.yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: python-hpa
+  namespace: un0ya2
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/instance: webapp
+    helm.sh/chart: un0ya2hw-1.0.0
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: python-backend
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50

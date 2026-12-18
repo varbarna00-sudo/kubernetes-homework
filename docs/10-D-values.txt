@@ -1,0 +1,61 @@
+COMPUTED VALUES:
+hpa:
+  enabled: true
+  maxReplicas: 5
+  minReplicas: 2
+  name: python-hpa
+  targetCPUUtilizationPercentage: 50
+loadGenerator:
+  config:
+    computeDuration: 5
+    concurrentRequests: 3
+    requestInterval: 1
+  name: python-load-generator
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+nginx:
+  image:
+    pullPolicy: IfNotPresent
+    repository: nginx
+    tag: "1.27"
+  name: nginx-frontend
+  pageVersion: "1"
+  replicas: 1
+  resources:
+    limits:
+      cpu: 250m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  service:
+    nodePort: 31427
+    port: 80
+    type: NodePort
+python:
+  containerPort: 5000
+  image:
+    pullPolicy: IfNotPresent
+    repository: varbarna/python-homework
+    tag: "1.0"
+  name: python-backend
+  probes:
+    path: /health
+    timeoutSeconds: 5
+  replicas: 2
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  service:
+    port: 8427
+    type: ClusterIP

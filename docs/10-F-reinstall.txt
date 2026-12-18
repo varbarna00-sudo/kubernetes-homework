@@ -1,0 +1,94 @@
+>> Helm verzió: v4.3.3+gcd79a89
+>> A(z) 'webapp' release még nem létezik -> INSTALL
+NAME: webapp
+LAST DEPLOYED: Fri Dec 18 05:10:56 2026
+NAMESPACE: un0ya2
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+un0ya2hw telepítve a(z) un0ya2 namespace-be (release: webapp).
+
+Frontend (NodePort):  http://<NODE-IP>:31427
+Backend (ClusterIP):  http://python-backend:8427
+
+Ellenőrzés:
+  kubectl get all -n un0ya2
+  kubectl get hpa -n un0ya2
+
+>> Helm release státusz:
+NAME: webapp
+LAST DEPLOYED: Fri Dec 18 05:10:56 2026
+NAMESPACE: un0ya2
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+RESOURCES:
+==> v1/Deployment
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+python-load-generator   0/1     1            0           0s
+nginx-frontend   0/1   1     0     0s
+python-backend   0/2   2     0     0s
+
+==> v1/Pod(related)
+NAME                                    READY   STATUS              RESTARTS   AGE
+python-load-generator-cccc54454-7v6v5   0/1     ContainerCreating   0          0s
+nginx-frontend-7c77c4f857-nmgj9   0/1   ContainerCreating   0     0s
+python-backend-7fdbb7fd46-jth9n   0/1   ContainerCreating   0     0s
+python-backend-7fdbb7fd46-mrsbc   0/1   ContainerCreating   0     0s
+
+==> v2/HorizontalPodAutoscaler
+NAME         REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          0s
+
+==> v1/ConfigMap
+NAME                    DATA   AGE
+load-generator-config   4      1s
+nginx-config   2     1s
+
+==> v1/Service
+NAME             TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort   10.108.228.190   <none>        80:31427/TCP   1s
+python-backend   ClusterIP   10.96.240.8   <none>   8427/TCP   1s
+
+
+TEST SUITE: None
+NOTES:
+un0ya2hw telepítve a(z) un0ya2 namespace-be (release: webapp).
+
+Frontend (NodePort):  http://<NODE-IP>:31427
+Backend (ClusterIP):  http://python-backend:8427
+
+Ellenőrzés:
+  kubectl get all -n un0ya2
+  kubectl get hpa -n un0ya2
+
+>> Erőforrások a(z) 'un0ya2' namespace-ben:
+NAME                                        READY   STATUS              RESTARTS   AGE
+pod/nginx-frontend-7c77c4f857-nmgj9         0/1     ContainerCreating   0          0s
+pod/python-backend-7fdbb7fd46-jth9n         0/1     ContainerCreating   0          0s
+pod/python-backend-7fdbb7fd46-mrsbc         0/1     ContainerCreating   0          0s
+pod/python-load-generator-cccc54454-7v6v5   0/1     ContainerCreating   0          0s
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.108.228.190   <none>        80:31427/TCP   1s
+service/python-backend   ClusterIP   10.96.240.8      <none>        8427/TCP       1s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          0/1     1            0           0s
+deployment.apps/python-backend          0/2     2            0           0s
+deployment.apps/python-load-generator   0/1     1            0           0s
+
+NAME                                              DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-7c77c4f857         1         1         0       0s
+replicaset.apps/python-backend-7fdbb7fd46         2         2         0       0s
+replicaset.apps/python-load-generator-cccc54454   1         1         0       0s
+
+NAME                                             REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          0s
+
+NAME                              DATA   AGE
+configmap/kube-root-ca.crt        1      174m
+configmap/load-generator-config   4      1s
+configmap/nginx-config            2      1s
