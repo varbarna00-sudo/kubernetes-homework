@@ -1,0 +1,16 @@
+{"hostname":"python-backend-7fdbb7fd46-svksw","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-gnp9c","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-svksw","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-gnp9c","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-svksw","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-gnp9c","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-gnp9c","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-gnp9c","version":"1.0"}
+

@@ -1,0 +1,16 @@
+NAME                                  READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+pod/nginx-frontend-5c9b7ff4bb-5qtcw   1/1     Running   0          19m   10.1.0.10   docker-desktop   <none>           <none>
+pod/python-backend-7fdbb7fd46-gnp9c   1/1     Running   0          19m   10.1.0.9    docker-desktop   <none>           <none>
+pod/python-backend-7fdbb7fd46-svksw   1/1     Running   0          19m   10.1.0.8    docker-desktop   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/nginx-frontend   NodePort    10.100.116.169   <none>        80:31427/TCP   19m   app=nginx-frontend
+service/python-backend   ClusterIP   10.99.60.35      <none>        8427/TCP       19m   app=python-backend
+
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS       IMAGES                         SELECTOR
+deployment.apps/nginx-frontend   1/1     1            1           19m   nginx            nginx:1.27                     app=nginx-frontend
+deployment.apps/python-backend   2/2     2            2           19m   python-backend   varbarna/python-homework:1.0   app=python-backend
+
+NAME                                        DESIRED   CURRENT   READY   AGE   CONTAINERS       IMAGES                         SELECTOR
+replicaset.apps/nginx-frontend-5c9b7ff4bb   1         1         1       19m   nginx            nginx:1.27                     app=nginx-frontend,pod-template-hash=5c9b7ff4bb
+replicaset.apps/python-backend-7fdbb7fd46   2         2         2       19m   python-backend   varbarna/python-homework:1.0   app=python-backend,pod-template-hash=7fdbb7fd46
