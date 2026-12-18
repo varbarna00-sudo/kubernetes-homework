@@ -1,0 +1,1 @@
+  <p class="version">Frontend page version: 2 (updated through the ConfigMap)</p>

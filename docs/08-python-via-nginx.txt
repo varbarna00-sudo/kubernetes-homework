@@ -1,0 +1,12 @@
+{"hostname":"python-backend-7fdbb7fd46-svksw","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-t7v9v","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-svksw","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-t7v9v","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-t7v9v","version":"1.0"}
+
+{"hostname":"python-backend-7fdbb7fd46-t7v9v","version":"1.0"}
+

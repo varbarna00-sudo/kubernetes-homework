@@ -1,0 +1,2 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-5c9b7ff4bb-5qtcw   1/1     Running   0          89m

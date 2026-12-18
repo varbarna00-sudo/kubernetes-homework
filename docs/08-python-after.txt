@@ -1,0 +1,5 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-7fdbb7fd46-svksw   1/1     Running   0          88m
+python-backend-7fdbb7fd46-t7v9v   1/1     Running   0          58s
+NAME         REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2         5         2          67m

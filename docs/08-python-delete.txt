@@ -1,0 +1,5 @@
+pod "python-backend-7fdbb7fd46-gnp9c" deleted from un0ya2 namespace
+NAME                              READY   STATUS        RESTARTS   AGE
+python-backend-7fdbb7fd46-gnp9c   1/1     Terminating   0          88m
+python-backend-7fdbb7fd46-svksw   1/1     Running       0          88m
+python-backend-7fdbb7fd46-t7v9v   0/1     Running       0          6s

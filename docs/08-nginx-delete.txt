@@ -1,0 +1,3 @@
+pod "nginx-frontend-5c9b7ff4bb-5qtcw" deleted from un0ya2 namespace
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-5c9b7ff4bb-gqnx6   0/1     Running   0          5s

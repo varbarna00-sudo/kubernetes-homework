@@ -8,7 +8,7 @@ import requests
 from flask import Flask, jsonify, request
 
 APP_MODE = os.getenv("APP_MODE", "server").lower()
-APP_VERSION = os.getenv("APP_VERSION", "1.0")
+APP_VERSION = os.getenv("APP_VERSION", "2.0")
 MAX_COMPUTE_SECONDS = 15.0
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -32,7 +32,7 @@ def is_prime(n):
 
 @app.route("/api/message")
 def message():
-    return jsonify({"message": "Hello from Python!", "application": "Kubernetes homework"})
+    return jsonify({"message": "Hello from Python! (version 2.0)", "application": "Kubernetes homework"})
 
 
 @app.route("/api/info")
