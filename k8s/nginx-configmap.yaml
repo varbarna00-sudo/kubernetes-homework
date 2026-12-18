@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: un0ya2
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        # A HTML oldal (a ConfigMapből csatolva)
+        location / {
+            root  /usr/share/nginx/html;
+            index index.html;
+        }
+
+        # Minden /api/... kérés a Python backend Service-hez megy (Service DNS név, nem Pod IP)
+        location /api/ {
+            proxy_pass http://python-backend:8427;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_read_timeout 60s;
+        }
+
+        # A /health is a Pythonhoz megy
+        location = /health {
+            proxy_pass http://python-backend:8427;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="hu">
+    <head>
+      <meta charset="UTF-8">
+      <title>Kubernetes homework</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; }
+        button { margin: 4px 8px 4px 0; padding: 8px 14px; font-size: 15px; cursor: pointer; }
+        pre { background: #f3f3f3; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+        .version { color: #777; font-size: 13px; }
+      </style>
+    </head>
+    <body>
+      <h1>Kubernetes homework – Two-tier web application</h1>
+      <p>Nginx frontend + Python (Flask) backend, Kubernetes HPA and Helm.</p>
+      <p class="version">Frontend page version: 1</p>
+
+      <button onclick="callApi('/api/message')">Get backend message</button>
+      <button onclick="callApi('/api/info')">Get backend info</button>
+      <button onclick="callApi('/api/compute?seconds=3')">Run CPU calculation (3 s)</button>
+      <button onclick="callApi('/health')">Health check</button>
+
+      <h3>Response:</h3>
+      <pre id="output">Click a button…</pre>
+
+      <script>
+        async function callApi(path) {
+          const out = document.getElementById('output');
+          out.textContent = 'Loading ' + path + ' …';
+          try {
+            const res = await fetch(path);
+            const data = await res.json();
+            out.textContent = 'GET ' + path + '  →  HTTP ' + res.status + '\n\n' + JSON.stringify(data, null, 2);
+          } catch (err) {
+            out.textContent = 'Error: ' + err;
+          }
+        }
+      </script>
+    </body>
+    </html>
