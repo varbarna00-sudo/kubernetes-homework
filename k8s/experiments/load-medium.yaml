@@ -1,0 +1,11 @@
+# Kísérlet: közepes terhelés (közepes számolás és párhuzamosság)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: un0ya2
+data:
+  BACKEND_URL: "http://python-backend:8427"
+  REQUEST_INTERVAL: "6"
+  COMPUTE_DURATION: "2"
+  CONCURRENT_REQUESTS: "1"

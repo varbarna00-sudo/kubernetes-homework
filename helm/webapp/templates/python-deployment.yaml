@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.python.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.python.name }}
+    {{- include "webapp.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.python.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.python.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.python.name }}
+    spec:
+      containers:
+        - name: {{ .Values.python.name }}
+          image: "{{ .Values.python.image.repository }}:{{ .Values.python.image.tag }}"
+          imagePullPolicy: {{ .Values.python.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.python.containerPort }}
+          env:
+            - name: APP_MODE
+              value: "server"
+          resources:
+            {{- toYaml .Values.python.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.python.probes.path }}
+              port: {{ .Values.python.containerPort }}
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: {{ .Values.python.probes.timeoutSeconds }}
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.python.probes.path }}
+              port: {{ .Values.python.containerPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: {{ .Values.python.probes.timeoutSeconds }}
+            failureThreshold: 3

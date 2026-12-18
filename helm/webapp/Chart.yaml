@@ -1,0 +1,6 @@
+apiVersion: v2
+name: un0ya2hw
+description: "UN0YA2HW – Two-tier web application (Nginx frontend + Python Flask backend) with HPA and a load generator"
+type: application
+version: 1.0.0
+appVersion: "1.0"

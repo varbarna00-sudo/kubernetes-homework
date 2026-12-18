@@ -1,0 +1,68 @@
+# ------------------------------------------------------------------
+#  UN0YA2HW Helm chart – minden fontos beállítás itt módosítható,
+#  a template-ek változtatása nélkül.
+# ------------------------------------------------------------------
+
+python:
+  name: python-backend
+  image:
+    repository: varbarna/python-homework
+    tag: "1.0"
+    pullPolicy: IfNotPresent
+  replicas: 2
+  containerPort: 5000
+  service:
+    type: ClusterIP
+    port: 8427            # RandomPort-1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+  probes:
+    path: /health
+    timeoutSeconds: 5
+
+hpa:
+  enabled: true
+  name: python-hpa
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+nginx:
+  name: nginx-frontend
+  image:
+    repository: nginx
+    tag: "1.27"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  pageVersion: "1"        # a HTML oldalon megjelenő verziószám
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 31427       # RandomPort-2
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  name: python-load-generator
+  replicas: 1             # ugyanazt az image-et használja, mint a python backend
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+  config:
+    requestInterval: 1    # mp szünet két kérés-csomag között
+    computeDuration: 5    # mp számolás kérésenként
+    concurrentRequests: 3 # párhuzamos kérés csomagonként

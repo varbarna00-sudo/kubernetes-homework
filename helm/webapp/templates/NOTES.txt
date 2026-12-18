@@ -1,0 +1,8 @@
+{{ .Chart.Name }} telepítve a(z) {{ .Release.Namespace }} namespace-be (release: {{ .Release.Name }}).
+
+Frontend (NodePort):  http://<NODE-IP>:{{ .Values.nginx.service.nodePort }}
+Backend (ClusterIP):  {{ include "webapp.backendUrl" . }}
+
+Ellenőrzés:
+  kubectl get all -n {{ .Release.Namespace }}
+  kubectl get hpa -n {{ .Release.Namespace }}

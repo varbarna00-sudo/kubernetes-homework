@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "webapp.labels" . | nindent 4 }}
+data:
+  BACKEND_URL: {{ include "webapp.backendUrl" . | quote }}
+  REQUEST_INTERVAL: {{ .Values.loadGenerator.config.requestInterval | quote }}
+  COMPUTE_DURATION: {{ .Values.loadGenerator.config.computeDuration | quote }}
+  CONCURRENT_REQUESTS: {{ .Values.loadGenerator.config.concurrentRequests | quote }}

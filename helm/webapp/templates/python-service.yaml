@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.python.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.python.name }}
+    {{- include "webapp.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.python.service.type }}
+  selector:
+    app: {{ .Values.python.name }}
+  ports:
+    - port: {{ .Values.python.service.port }}
+      targetPort: {{ .Values.python.containerPort }}
