@@ -145,7 +145,7 @@ Válaszok:
 ```bash
 helm lint ./helm/webapp
 helm template webapp ./helm/webapp --namespace un0ya2
-./deploy.sh                                   # telepítés vagy frissítés
+./deploy.sh
 helm list -n un0ya2
 helm status webapp -n un0ya2
 helm get values webapp -n un0ya2
