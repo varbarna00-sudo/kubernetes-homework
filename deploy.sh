@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 set -euo pipefail
 
 RELEASE="${RELEASE:-webapp}"
@@ -9,15 +10,26 @@ if ! command -v helm >/dev/null 2>&1; then
   echo "HIBA: a Helm nincs telepítve (https://helm.sh/docs/intro/install/)" >&2
   exit 1
 fi
-echo ">> Helm verzió: $(helm version --short)"
+
+HELM_VERSION="$(helm version --short)"
+echo ">> Helm verzió: ${HELM_VERSION}"
+
+HELM_EXTRA=()
+case "${HELM_VERSION}" in
+  v4*) HELM_EXTRA=(--server-side=false) ;;
+esac
 
 if helm status "$RELEASE" --namespace "$NAMESPACE" >/dev/null 2>&1; then
   echo ">> A(z) '$RELEASE' release már létezik a(z) '$NAMESPACE' namespace-ben -> UPGRADE"
-  helm upgrade "$RELEASE" "$CHART" --namespace "$NAMESPACE" "$@"
+  CMD=(helm upgrade "$RELEASE" "$CHART" --namespace "$NAMESPACE")
 else
   echo ">> A(z) '$RELEASE' release még nem létezik -> INSTALL"
-  helm install "$RELEASE" "$CHART" --namespace "$NAMESPACE" --create-namespace "$@"
+  CMD=(helm install "$RELEASE" "$CHART" --namespace "$NAMESPACE" --create-namespace)
 fi
+CMD+=(${HELM_EXTRA[@]+"${HELM_EXTRA[@]}"} "$@")
+
+echo ">> ${CMD[*]}"
+"${CMD[@]}"
 
 echo
 echo ">> Helm release státusz:"

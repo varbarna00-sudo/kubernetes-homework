@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 NS="${NAMESPACE:-un0ya2}"
 NAME="${1:?Add meg a kimenet nevét, pl. 07-B-high}"
 MINUTES="${2:-5}"

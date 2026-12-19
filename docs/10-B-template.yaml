@@ -32,13 +32,11 @@ data:
         listen 80;
         server_name _;
     
-        # A HTML oldal (a ConfigMapből csatolva)
         location / {
             root  /usr/share/nginx/html;
             index index.html;
         }
     
-        # Minden /api/... kérés a Python backend Service-hez megy (Service DNS név, nem Pod IP)
         location /api/ {
             proxy_pass http://python-backend:8427;
             proxy_set_header Host $host;
@@ -46,7 +44,6 @@ data:
             proxy_read_timeout 60s;
         }
     
-        # A /health is a Pythonhoz megy
         location = /health {
             proxy_pass http://python-backend:8427;
         }
@@ -158,12 +155,10 @@ spec:
       labels:
         app: python-load-generator
       annotations:
-        # A ConfigMap változásakor (helm upgrade) a Pod újraindul, így megkapja az új env értékeket
         checksum/config: 5709bb4276562132823cf1d1cf8fbb173601cf077c23b26a5f3907139e337890
     spec:
       containers:
         - name: load-generator
-          # Ugyanaz az image, mint a python backendé – csak más APP_MODE
           image: "varbarna/python-homework:1.0"
           imagePullPolicy: IfNotPresent
           env:
@@ -202,8 +197,7 @@ spec:
       labels:
         app: nginx-frontend
       annotations:
-        # Ha a ConfigMap tartalma változik, a Pod automatikusan újraindul (helm upgrade)
-        checksum/config: 937d24af3039f8190ed55510bf3af8c1e9e18ce9062fad9c87d8258b703db459
+        checksum/config: efc03de7b2cfed7acb9de0d830761a985f752e09a3b1e89c186be87d236a52ab
     spec:
       containers:
         - name: nginx

@@ -1,7 +1,8 @@
 >> Helm verzió: v4.3.3+gcd79a89
 >> A(z) 'webapp' release még nem létezik -> INSTALL
+>> helm install webapp /c/Users/varba/Documents/5_felev/Kontener/MegAjanlottJegy/kubernetes-homework/helm/webapp --namespace un0ya2 --create-namespace --server-side=false
 NAME: webapp
-LAST DEPLOYED: Fri Dec 18 05:10:56 2026
+LAST DEPLOYED: Sat Dec 19 03:22:28 2026
 NAMESPACE: un0ya2
 STATUS: deployed
 REVISION: 1
@@ -19,12 +20,22 @@ Ellenőrzés:
 
 >> Helm release státusz:
 NAME: webapp
-LAST DEPLOYED: Fri Dec 18 05:10:56 2026
+LAST DEPLOYED: Sat Dec 19 03:22:28 2026
 NAMESPACE: un0ya2
 STATUS: deployed
 REVISION: 1
 DESCRIPTION: Install complete
 RESOURCES:
+==> v1/ConfigMap
+NAME                    DATA   AGE
+load-generator-config   4      0s
+nginx-config   2     0s
+
+==> v1/Service
+NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort   10.104.77.246   <none>        80:31427/TCP   0s
+python-backend   ClusterIP   10.109.230.82   <none>   8427/TCP   0s
+
 ==> v1/Deployment
 NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
 python-load-generator   0/1     1            0           0s
@@ -32,25 +43,21 @@ nginx-frontend   0/1   1     0     0s
 python-backend   0/2   2     0     0s
 
 ==> v1/Pod(related)
-NAME                                    READY   STATUS              RESTARTS   AGE
-python-load-generator-cccc54454-7v6v5   0/1     ContainerCreating   0          0s
-nginx-frontend-7c77c4f857-nmgj9   0/1   ContainerCreating   0     0s
-python-backend-7fdbb7fd46-jth9n   0/1   ContainerCreating   0     0s
-python-backend-7fdbb7fd46-mrsbc   0/1   ContainerCreating   0     0s
+NAME                                     READY   STATUS              RESTARTS   AGE
+python-load-generator-8476dcdb84-d65pr   1/1     Terminating         0          2m9s
+python-load-generator-cccc54454-hkzwt    0/1     ContainerCreating   0          0s
+nginx-frontend-5b98df4754-cfj6n   0/1   ContainerCreating   0     0s
+python-backend-7fdbb7fd46-54dzz   0/1   ContainerCreating   0     0s
+python-backend-7fdbb7fd46-g7h4g   1/1   Terminating         0     11m
+python-backend-7fdbb7fd46-gwfqv   1/1   Terminating         0     108s
+python-backend-7fdbb7fd46-mbcb6   1/1   Terminating         0     108s
+python-backend-7fdbb7fd46-pz4jv   0/1   ContainerCreating   0     0s
+python-backend-7fdbb7fd46-qpmdm   1/1   Terminating         0     11m
+python-backend-7fdbb7fd46-xcrhg   1/1   Terminating         0     48s
 
 ==> v2/HorizontalPodAutoscaler
 NAME         REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
 python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          0s
-
-==> v1/ConfigMap
-NAME                    DATA   AGE
-load-generator-config   4      1s
-nginx-config   2     1s
-
-==> v1/Service
-NAME             TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
-nginx-frontend   NodePort   10.108.228.190   <none>        80:31427/TCP   1s
-python-backend   ClusterIP   10.96.240.8   <none>   8427/TCP   1s
 
 
 TEST SUITE: None
@@ -65,30 +72,36 @@ Ellenőrzés:
   kubectl get hpa -n un0ya2
 
 >> Erőforrások a(z) 'un0ya2' namespace-ben:
-NAME                                        READY   STATUS              RESTARTS   AGE
-pod/nginx-frontend-7c77c4f857-nmgj9         0/1     ContainerCreating   0          0s
-pod/python-backend-7fdbb7fd46-jth9n         0/1     ContainerCreating   0          0s
-pod/python-backend-7fdbb7fd46-mrsbc         0/1     ContainerCreating   0          0s
-pod/python-load-generator-cccc54454-7v6v5   0/1     ContainerCreating   0          0s
+NAME                                         READY   STATUS              RESTARTS   AGE
+pod/nginx-frontend-5b98df4754-cfj6n          0/1     ContainerCreating   0          1s
+pod/python-backend-7fdbb7fd46-54dzz          0/1     ContainerCreating   0          1s
+pod/python-backend-7fdbb7fd46-g7h4g          1/1     Terminating         0          12m
+pod/python-backend-7fdbb7fd46-gwfqv          1/1     Terminating         0          109s
+pod/python-backend-7fdbb7fd46-mbcb6          1/1     Terminating         0          109s
+pod/python-backend-7fdbb7fd46-pz4jv          0/1     ContainerCreating   0          1s
+pod/python-backend-7fdbb7fd46-qpmdm          1/1     Terminating         0          12m
+pod/python-backend-7fdbb7fd46-xcrhg          1/1     Terminating         0          49s
+pod/python-load-generator-8476dcdb84-d65pr   1/1     Terminating         0          2m10s
+pod/python-load-generator-cccc54454-hkzwt    0/1     ContainerCreating   0          1s
 
-NAME                     TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
-service/nginx-frontend   NodePort    10.108.228.190   <none>        80:31427/TCP   1s
-service/python-backend   ClusterIP   10.96.240.8      <none>        8427/TCP       1s
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.104.77.246   <none>        80:31427/TCP   1s
+service/python-backend   ClusterIP   10.109.230.82   <none>        8427/TCP       1s
 
 NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
-deployment.apps/nginx-frontend          0/1     1            0           0s
-deployment.apps/python-backend          0/2     2            0           0s
-deployment.apps/python-load-generator   0/1     1            0           0s
+deployment.apps/nginx-frontend          0/1     1            0           1s
+deployment.apps/python-backend          0/2     2            0           1s
+deployment.apps/python-load-generator   0/1     1            0           1s
 
 NAME                                              DESIRED   CURRENT   READY   AGE
-replicaset.apps/nginx-frontend-7c77c4f857         1         1         0       0s
-replicaset.apps/python-backend-7fdbb7fd46         2         2         0       0s
-replicaset.apps/python-load-generator-cccc54454   1         1         0       0s
+replicaset.apps/nginx-frontend-5b98df4754         1         1         0       1s
+replicaset.apps/python-backend-7fdbb7fd46         2         2         0       1s
+replicaset.apps/python-load-generator-cccc54454   1         1         0       1s
 
 NAME                                             REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
-horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          0s
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          1s
 
 NAME                              DATA   AGE
-configmap/kube-root-ca.crt        1      174m
+configmap/kube-root-ca.crt        1      25h
 configmap/load-generator-config   4      1s
 configmap/nginx-config            2      1s

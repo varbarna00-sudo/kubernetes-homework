@@ -1,3 +1,3 @@
-REVISION	UPDATED                 	STATUS  	CHART         	APP VERSION	DESCRIPTION                                                                                                                                                                                                                                  
-1       	Fri Dec 18 05:05:59 2026	deployed	un0ya2hw-1.0.0	1.0        	Install complete                                                                                                                                                                                                                             
-2       	Fri Dec 18 05:08:36 2026	failed  	un0ya2hw-1.0.0	1.0        	Upgrade "webapp" failed: conflict occurred while applying object un0ya2/python-backend apps/v1, Kind=Deployment: Apply failed with 1 conflict: conflict with "kube-controller-manager" with subresource "scale" using apps/v1: .spec.replicas
+REVISION	UPDATED                 	STATUS    	CHART         	APP VERSION	DESCRIPTION     
+1       	Sat Dec 19 03:10:28 2026	superseded	un0ya2hw-1.0.0	1.0        	Install complete
+2       	Sat Dec 19 03:20:19 2026	deployed  	un0ya2hw-1.0.0	1.0        	Upgrade complete

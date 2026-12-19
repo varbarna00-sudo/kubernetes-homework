@@ -18,9 +18,8 @@ A kétrétegű webalkalmazás (Nginx frontend + Python backend + load generator)
 ## Telepítés
 
 ```bash
-./deploy.sh                                     # a repó gyökeréből (install vagy upgrade)
-# vagy közvetlenül:
-helm upgrade --install webapp ./helm/webapp --namespace un0ya2 --create-namespace
+./deploy.sh
+helm upgrade --install webapp ./helm/webapp --namespace un0ya2 --create-namespace --server-side=false
 ```
 
 ## Paraméterek (`values.yaml`)

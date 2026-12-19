@@ -1,36 +1,36 @@
 NAME: webapp
-LAST DEPLOYED: Fri Dec 18 05:05:59 2026
+LAST DEPLOYED: Sat Dec 19 03:06:39 2026
 NAMESPACE: un0ya2
 STATUS: deployed
 REVISION: 1
 DESCRIPTION: Install complete
 RESOURCES:
-==> v1/Deployment
-NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
-python-load-generator   1/1     1            1           16s
-nginx-frontend   1/1   1     1     16s
-python-backend   2/2   2     2     16s
-
-==> v1/Pod(related)
-NAME                                    READY   STATUS    RESTARTS   AGE
-python-load-generator-cccc54454-4b8r4   1/1     Running   0          16s
-nginx-frontend-7c77c4f857-gh5bv   1/1   Running   0     16s
-python-backend-7fdbb7fd46-2669d   1/1   Running   0     16s
-python-backend-7fdbb7fd46-dj456   1/1   Running   0     16s
-
-==> v2/HorizontalPodAutoscaler
-NAME         REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
-python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          16s
-
 ==> v1/ConfigMap
 NAME                    DATA   AGE
-load-generator-config   4      16s
-nginx-config   2     16s
+load-generator-config   4      26s
+nginx-config   2     26s
 
 ==> v1/Service
 NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
-nginx-frontend   NodePort   10.97.222.224   <none>        80:31427/TCP   16s
-python-backend   ClusterIP   10.107.142.112   <none>   8427/TCP   16s
+nginx-frontend   NodePort   10.107.230.77   <none>        80:31427/TCP   26s
+python-backend   ClusterIP   10.101.84.13   <none>   8427/TCP   26s
+
+==> v1/Deployment
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+python-load-generator   1/1     1            1           26s
+nginx-frontend   1/1   1     1     26s
+python-backend   2/2   2     2     26s
+
+==> v1/Pod(related)
+NAME                                    READY   STATUS    RESTARTS   AGE
+python-load-generator-cccc54454-m2jrs   1/1     Running   0          26s
+nginx-frontend-5b98df4754-dlwp2   1/1   Running   0     26s
+python-backend-7fdbb7fd46-6t8t2   1/1   Running   0     26s
+python-backend-7fdbb7fd46-kxx2l   1/1   Running   0     26s
+
+==> v2/HorizontalPodAutoscaler
+NAME         REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          26s
 
 
 TEST SUITE: None
